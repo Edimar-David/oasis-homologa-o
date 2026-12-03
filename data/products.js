@@ -102,7 +102,7 @@ export const PRODUCTS = [
     name: 'Ice Cookie',
     category: 'cookies',
     description: 'Cookie da massa tradicional com gotas de chocolate e um delicioso gelato de ninho.',
-    price: 18.0,
+    price: 20.0,
     image: 'assets/images/products/cookie/ice-cookie.jpeg',
     featured: true,
   },
@@ -141,15 +141,15 @@ export const PRODUCTS = [
   //   featured: false,
   // },
  
-   {
-    id: 23,
-    name: 'Brownie Bites',
-    category: 'brownies',
-    description: 'Bolinhas de brownie banhadas por chocolate ao leite.',
-    price: 17.0,
-    image: 'assets/images/products/brownie/brownie-bites.jpeg',
-    featured: true,
-  },
+  // {
+  //  id: 23,
+  //  name: 'Brownie Bites',
+  //  category: 'brownies',
+  //  description: 'Bolinhas de brownie banhadas por chocolate ao leite.',
+  //  price: 17.0,
+  //  image: 'assets/images/products/brownie/brownie-bites.jpeg',
+  //  featured: true,
+  // },
  
   {
     id: 28,
@@ -200,7 +200,7 @@ export const PRODUCTS = [
     name: 'Ice Cookie',
     category: 'gelados',
     description: 'Cookie da massa tradicional com gotas de chocolate e um delicioso gelato de ninho.',
-    price: 18.0,
+    price: 20.0,
     image: 'assets/images/products/cookie/ice-cookie.jpeg',
     featured: true,
   },
