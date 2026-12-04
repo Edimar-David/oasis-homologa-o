@@ -31,7 +31,7 @@ export const CATEGORIES = [
   { id: 'bombons', label: 'Bombons' },
   { id: 'cookies', label: 'Cookies' },
   { id: 'brownies', label: 'Brownies' },
-  { id: 'gelados', label: 'Gelados' },
+  //{ id: 'gelados', label: 'Gelados' },
   { id: 'entremets', label: 'Entremets' },
   { id: 'salgados', label: 'Salgados' },
 ];
@@ -141,15 +141,15 @@ export const PRODUCTS = [
   //   featured: false,
   // },
  
-  // {
-  //  id: 23,
-  //  name: 'Brownie Bites',
-  //  category: 'brownies',
-  //  description: 'Bolinhas de brownie banhadas por chocolate ao leite.',
-  //  price: 17.0,
-  //  image: 'assets/images/products/brownie/brownie-bites.jpeg',
-  //  featured: true,
-  // },
+   {
+    id: 23,
+    name: 'Brownie Bites',
+    category: 'brownies',
+    description: 'Bolinhas de brownie banhadas por chocolate ao leite.',
+    price: 17.0,
+    image: 'assets/images/products/brownie/brownie-bites.jpeg',
+    featured: true,
+   },
  
   {
     id: 28,
@@ -185,25 +185,25 @@ export const PRODUCTS = [
   // GELADOS
   // =========================
 
-    {
-    id: 31,
-    name: 'Bites de sorvete',
-    category: 'gelados',
-    description: 'Gelato de sorvete banhado na casquinha de chocolate, perfeito para os dias quentes!',
-    price: 18.0,
-    image: 'assets/images/products/bombom/bites-sorvete.jpg',
-    featured: true,
-  },
+ //  {
+ //  id: 31,
+ //  name: 'Bites de sorvete',
+ //  category: 'gelados',
+ //  description: 'Gelato de sorvete banhado na casquinha de chocolate, perfeito para os dias quentes!',
+ //  price: 18.0,
+ //  image: 'assets/images/products/bombom/bites-sorvete.jpg',
+ //  featured: true,
+ //},
 
-    {
-    id: 26,
-    name: 'Ice Cookie',
-    category: 'gelados',
-    description: 'Cookie da massa tradicional com gotas de chocolate e um delicioso gelato de ninho.',
-    price: 20.0,
-    image: 'assets/images/products/cookie/ice-cookie.jpeg',
-    featured: true,
-  },
+ //  {
+ //  id: 26,
+ //  name: 'Ice Cookie',
+ //  category: 'gelados',
+ //  description: 'Cookie da massa tradicional com gotas de chocolate e um delicioso gelato de ninho.',
+ //  price: 20.0,
+ //  image: 'assets/images/products/cookie/ice-cookie.jpeg',
+ //  featured: true,
+ //},
  
   // =========================
   // ENTREMETS
