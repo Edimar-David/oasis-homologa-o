@@ -27,6 +27,11 @@ const els = {
   cartFooter: document.getElementById('cartFooter'),
   cartTotal: document.getElementById('cartTotal'),
   cartDelivery: document.getElementById('cartDelivery'),
+  deliveryAddressForm: document.getElementById('deliveryAddressForm'),
+  deliveryStreet: document.getElementById('deliveryStreet'),
+  deliveryNeighborhood: document.getElementById('deliveryNeighborhood'),
+  deliveryNumber: document.getElementById('deliveryNumber'),
+  deliveryAdditionalInfo: document.getElementById('deliveryAdditionalInfo'),
   cartDeliveryRow: document.getElementById('cartDeliveryRow'),
   cartDeliveryFee: document.getElementById('cartDeliveryFee'),
   cartCheckout: document.getElementById('cartCheckout'),
@@ -87,6 +92,27 @@ function closeCart() {
   document.body.classList.remove('no-scroll');
 }
 
+function getDeliveryAddress() {
+  const requiredFields = [
+    els.deliveryStreet,
+    els.deliveryNeighborhood,
+    els.deliveryNumber,
+  ];
+
+  requiredFields.forEach((field) => {
+    field.setCustomValidity(field.value.trim() ? '' : 'Este campo é obrigatório.');
+  });
+
+  if (!els.deliveryAddressForm.reportValidity()) return null;
+
+  return {
+    street: els.deliveryStreet.value.trim(),
+    neighborhood: els.deliveryNeighborhood.value.trim(),
+    number: els.deliveryNumber.value.trim(),
+    additionalInfo: els.deliveryAdditionalInfo.value.trim(),
+  };
+}
+
 function updateCartUI(state) {
   const { items, itemCount, delivery, deliveryFee, grandTotal } = state;
 
@@ -97,6 +123,7 @@ function updateCartUI(state) {
   els.cartEmpty.hidden = items.length > 0;
   els.cartFooter.hidden = items.length === 0;
   if (els.cartDelivery) els.cartDelivery.checked = delivery;
+  if (els.deliveryAddressForm) els.deliveryAddressForm.hidden = !delivery;
   if (els.cartDeliveryRow) els.cartDeliveryRow.style.display = delivery ? '' : 'none';
   if (els.cartDeliveryFee) els.cartDeliveryFee.textContent = formatPrice(deliveryFee);
   els.cartTotal.textContent = formatPrice(grandTotal);
@@ -160,14 +187,32 @@ function init() {
     cart.setDelivery(els.cartDelivery.checked);
   });
 
+  els.deliveryAddressForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+  });
+
+  [els.deliveryStreet, els.deliveryNeighborhood, els.deliveryNumber].forEach((field) => {
+    field.addEventListener('input', () => field.setCustomValidity(''));
+  });
+
   els.cartClear.addEventListener('click', () => {
     cart.clear();
+    els.deliveryAddressForm.reset();
     closeCart();
   });
 
   els.cartCheckout.addEventListener('click', () => {
-    openWhatsAppWithCart(cart.getItems(), cart.getGrandTotal(), cart.getDeliveryFee());
+    const deliveryAddress = cart.getState().delivery ? getDeliveryAddress() : null;
+    if (cart.getState().delivery && !deliveryAddress) return;
+
+    openWhatsAppWithCart(
+      cart.getItems(),
+      cart.getGrandTotal(),
+      cart.getDeliveryFee(),
+      deliveryAddress
+    );
     cart.clear();
+    els.deliveryAddressForm.reset();
     closeCart();
   });
 

@@ -211,6 +211,62 @@
           <span>Quero entrega (taxa fixa de R$ 8,00)</span>
         </label>
 
+        <form class="cart-address-form" id="deliveryAddressForm">
+          <fieldset>
+            <legend>Endereço de entrega</legend>
+            <p class="cart-address-hint">Os campos marcados com * são obrigatórios.</p>
+
+            <div class="cart-address-grid">
+              <div class="cart-address-field cart-address-field--wide">
+                <label for="deliveryStreet">Rua <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="deliveryStreet"
+                  name="street"
+                  autocomplete="address-line1"
+                  placeholder="Ex.: Rua das Flores"
+                  required
+                />
+              </div>
+
+              <div class="cart-address-field">
+                <label for="deliveryNeighborhood">Bairro <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="deliveryNeighborhood"
+                  name="neighborhood"
+                  autocomplete="address-level3"
+                  placeholder="Ex.: Centro"
+                  required
+                />
+              </div>
+
+              <div class="cart-address-field">
+                <label for="deliveryNumber">Número <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="deliveryNumber"
+                  name="number"
+                  autocomplete="off"
+                  placeholder="Ex.: 123"
+                  required
+                />
+              </div>
+
+              <div class="cart-address-field cart-address-field--wide">
+                <label for="deliveryAdditionalInfo">Informações adicionais (opcional)</label>
+                <textarea
+                  id="deliveryAdditionalInfo"
+                  name="additionalInfo"
+                  rows="2"
+                  autocomplete="address-line2"
+                  placeholder="Ex.: casa azul, apartamento 12"
+                ></textarea>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+
         <div class="cart-summary">
           <span>Total</span>
           <strong id="cartTotal">R$ 0,00</strong>

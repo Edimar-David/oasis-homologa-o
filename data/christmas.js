@@ -2,7 +2,7 @@
 export const CHRISTMAS_PRODUCTS = [
   {
     id: 1001,
-    name: 'cookitone m&m',
+    name: 'Cookitone m&m',
     description: 'Massa de cookie com m&m.',
     price: 30,
     image: 'assets/images/products/cookitone-mm.jpeg',
@@ -10,7 +10,7 @@ export const CHRISTMAS_PRODUCTS = [
   },
   {
     id: 1002,
-    name: 'cookitone creme de avelã',
+    name: 'Cookitone Creme de Avelã',
     description: 'Massa de cookie, com recheio de creme de avelã.',
     price: 30,
     image: 'assets/images/products/cookitone-avelã.jpeg',
@@ -18,7 +18,7 @@ export const CHRISTMAS_PRODUCTS = [
   },
   {
     id: 1003,
-    name: 'cookitone kinder bueno',
+    name: 'Cookitone Kinder Bueno',
     description: 'Massa de cookie com recheio de kinder.',
     price: 30,
     image: 'assets/images/products/cookitone-kinder.jpeg',

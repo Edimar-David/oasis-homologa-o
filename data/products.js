@@ -71,7 +71,6 @@ export const PRODUCTS = [
     featured: true,
   },
 
-  
  
   // =========================
   // COOKIES
