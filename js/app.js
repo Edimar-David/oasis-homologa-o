@@ -1,9 +1,11 @@
 import { PRODUCTS, CATEGORIES } from '../data/products.js';
+import { CHRISTMAS_PRODUCTS } from '../data/christmas.js';
 import { Cart } from './cart.js';
 import { openWhatsAppWithCart, buildWhatsAppUrl, buildEmptyCartMessage } from './whatsapp.js';
 import { renderCategories, renderProducts, updateProductControls, renderCartItems, showToast, formatPrice } from './ui.js';
 
-const cart = new Cart(PRODUCTS);
+const ALL_PRODUCTS = [...PRODUCTS, ...CHRISTMAS_PRODUCTS];
+const cart = new Cart(ALL_PRODUCTS);
 let activeCategory = 'todos';
 
 const els = {
@@ -11,6 +13,7 @@ const els = {
   heroSentinel: document.getElementById('heroSentinel'),
   categoriesTrack: document.getElementById('categoriesTrack'),
   menuGrid: document.getElementById('menuGrid'),
+  christmasGrid: document.getElementById('christmasGrid'),
   headerWhatsapp: document.getElementById('headerWhatsapp'),
   ctaWhatsapp: document.getElementById('ctaWhatsapp'),
   footerWhatsapp: document.getElementById('footerWhatsapp'),
@@ -44,7 +47,7 @@ function getVisibleProducts() {
 const productHandlers = {
   add(id) {
     cart.add(id);
-    const product = PRODUCTS.find((p) => p.id === id);
+    const product = ALL_PRODUCTS.find((p) => p.id === id);
     showToast(els.toast, `${product.name} adicionado ao pedido`);
   },
   increase(id) {
@@ -57,6 +60,9 @@ const productHandlers = {
 
 function renderMenu() {
   renderProducts(els.menuGrid, getVisibleProducts(), cart, productHandlers);
+}
+function renderChristmasProducts() {
+  renderProducts(els.christmasGrid, CHRISTMAS_PRODUCTS, cart, productHandlers);
 }
 
 function setActiveCategory(id) {
@@ -102,6 +108,9 @@ function updateCartUI(state) {
   getVisibleProducts().forEach((product) => {
     updateProductControls(els.menuGrid, product.id, cart.getQuantity(product.id));
   });
+  CHRISTMAS_PRODUCTS.forEach((product) => {
+  updateProductControls(els.christmasGrid, product.id, cart.getQuantity(product.id));
+});
 
   els.cartItems.querySelectorAll('.cart-item').forEach((row) => {
     const id = Number(row.dataset.id);
@@ -137,6 +146,7 @@ function init() {
   setupWhatsAppLinks();
   setupHeaderScroll();
   setActiveCategory('todos');
+  renderChristmasProducts();
 
   cart.onChange(updateCartUI);
   updateCartUI(cart.getState());

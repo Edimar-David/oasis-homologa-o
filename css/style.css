@@ -14,9 +14,9 @@
      CORES — OÁSIS BOUTIQUE GASTRONÔMICA
      ========================================================= */
 
-  --color-primary: #304967;
-  --color-primary-dark: #1f344d;
-  --color-primary-light: #496582;
+  --color-primary: #334F6E;
+  --color-primary-dark: #0D2644;
+  --color-primary-light: #5E7A9D;
 
   --color-cream: #f3ead9;
   --color-cream-soft: #f8f3e9;
@@ -111,6 +111,26 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
+
+/*body de natal*/
+body {
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.626),
+      rgba(90, 126, 116, 0.251)
+    ),
+    url("../assets/background-natalino.png");
+
+  width: 100vw;
+  background-position: center;
+
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+
+
 
 body.no-scroll {
   overflow: hidden;
@@ -218,6 +238,8 @@ h3 {
     border-color var(--transition-normal),
     box-shadow var(--transition-normal),
     transform var(--transition-normal);
+
+    
 }
 
 .header--scrolled {
@@ -237,6 +259,9 @@ h3 {
   gap: 20px;
 }
 
+
+
+
 /* =========================================================
    05. LOGO
    ========================================================= */
@@ -247,7 +272,7 @@ h3 {
   gap: 8px;
 
   color: var(--color-primary);
-  width: 120px;
+  width: 100px;
 
   white-space: nowrap;
   transition: opacity var(--transition-fast);
@@ -548,10 +573,13 @@ h3 {
   position: relative;
   z-index: 1;
 
-  width: min(100% - (var(--page-padding) * 2), var(--container));
-  min-height: 0;
+  width: 100%;
+  max-width: var(--container);
 
   margin-inline: auto;
+  padding-inline: clamp(16px, 2vw, 32px);
+
+  min-height: 0;
 
   display: flex;
   align-items: center;
@@ -561,9 +589,10 @@ h3 {
   position: relative;
   z-index: 2;
 
-  width: min(100%, 560px);
+  width: min(100%, 620px);
 
-  padding: 100px 0 32px;
+  padding: clamp(100px, 16vh, 150px) 0 64px;
+
 }
 
 .hero-eyebrow {
@@ -578,16 +607,18 @@ h3 {
 }
 
 .hero h1 {
-  max-width: 620px;
+  max-width: 650px;
 
   margin-bottom: 28px;
 
-  color: var(--color-background);
+  color: #f8f3eb;
 
-  font-size: clamp(2.3rem, 8vw, 4.2rem);
-  line-height: 0.92;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 600;
+  line-height: 0.98;
 
-  letter-spacing: 0.03em;
+  letter-spacing: -0.025em;
 }
 
 .hero h1::after {
@@ -604,6 +635,25 @@ h3 {
   border-radius: 99px;
 
   opacity: 0.7;
+}
+
+/*hero de natal*/
+.hero {
+  position: relative;
+  overflow: hidden;
+
+  background-image:
+    linear-gradient(
+      rgba(16, 27, 41, 0.45),
+      rgba(16, 27, 41, 0.45)
+    ),
+    url("../assets/hero-natalina.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
 }
 
 /* =========================================================
@@ -844,6 +894,8 @@ h3 {
 
   padding: 18px 18px 17px;
 }
+
+
 
 .product-name {
   margin-bottom: 6px;
@@ -1754,5 +1806,89 @@ h3 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   ESPECIAL DE NATAL — OÁSIS
+   ========================================================= */
+
+.christmas {
+  padding: 65px 0 75px;
+  overflow: hidden;
+  background: var(--color-cream-soft);
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.christmas-inner {
+  width: min(100% - (var(--page-padding) * 2), var(--container));
+  margin-inline: auto;
+}
+
+.christmas-head {
+  margin-bottom: 28px;
+}
+
+.christmas-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--color-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.christmas-head h2 {
+  margin-bottom: 8px;
+  color: var(--color-primary-dark);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  line-height: 1.1;
+}
+
+.christmas-head p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.christmas-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px 18px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold-soft) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.christmas-track .product-card {
+  flex: 0 0 min(82vw, 290px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.christmas-track .product-body {
+  background: var(--color-surface);
+}
+
+.christmas-track .product-card:hover {
+  transform: translateY(-3px);
+}
+
+@media (min-width: 640px) {
+  .christmas {
+    padding: 75px 0 85px;
+  }
+
+  .christmas-track {
+    gap: 22px;
+  }
+
+  .christmas-track .product-card {
+    flex-basis: 300px;
   }
 }

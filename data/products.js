@@ -87,15 +87,15 @@ export const PRODUCTS = [
     featured: true,
   },
  
-  {
-    id: 6,
-    name: 'Cookie no Bowl',
-    category: 'cookies',
-    description: 'Cookie artesanal servido no bowl. Porção de 750ml.',
-    price: 62.0,
-    image: 'assets/images/products/cookie/cookie-bowl.jpeg',
-    featured: true,
-  },
+ // {
+ //   id: 6,
+ //   name: 'Cookie no Bowl',
+ //   category: 'cookies',
+ //   description: 'Cookie artesanal servido no bowl. Porção de 750ml.',
+ //   price: 62.0,
+ //   image: 'assets/images/products/cookie/cookie-bowl.jpeg',
+ //   featured: true,
+ // },
  
   {
     id: 26,
@@ -221,11 +221,11 @@ export const PRODUCTS = [
  
   {
     id: 15,
-    name: 'Entremet de Cacau',
+    name: 'Entremet de Lichia',
     category: 'entremets',
-    description: 'Mousse de chocolate ao leite, recheado com ganache de chocolate e chocolate picado.',
+    description: 'Mousse de chocolate branco com uma gel de lichia e pedaços de lichia.',
     price: 25.0,
-    image: 'assets/images/products/entremets/entremet-cacau.jpeg',
+    image: 'assets/images/products/entremets/entremet-de-lichia.jpeg',
     featured: false,
   },
  
